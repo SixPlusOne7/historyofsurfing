@@ -1,0 +1,97 @@
+/* ==== Base colors, fonts, background ==== */
+:root {
+  --ink: #ffffff;         /* contrasting font color (white) */
+  --muted: rgba(255,255,255,0.85);
+  --bg-overlay: rgba(0,0,0,0.45); /* dark overlay to improve contrast */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Full-page surfing background image */
+body {
+  background: linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+              url("https://static.vecteezy.com/system/resources/thumbnails/059/867/222/small_2x/surfing-bright-orange-surfboard-foam-sea-wave-top-view-horizontal-banner-blue-summer-beach-background-copy-space-free-space-for-text-photo.jpg")
+              center/cover no-repeat fixed;
+  color: var(--ink);
+  font-family: "Lora", Georgia, serif;  /* body text font */
+  line-height: 1.6;
+}
+
+/* Page wrapper to add breathing room */
+.page-wrap {
+  margin: 16px 48px;
+}
+
+/* Headline centered */
+h1 {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif; /* heading font */
+  font-weight: 700;
+  text-align: center;
+  margin: 24px 0 16px;
+  letter-spacing: 0.5px;
+}
+
+/* Section headings */
+h2 {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+
+/* Intro block with a subtle backdrop for readability */
+.intro p {
+  background: rgba(0,0,0,0.25);
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+/* ==== Profiles grid (float images, 200px wide) ==== */
+.profiles-section { margin-top: 20px; }
+
+.profiles {
+  /* floats inside need a clearfix */
+}
+
+/* Classic clearfix */
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Each profile floats, image at 200px wide */
+.profile {
+  float: left;
+  width: 220px;           /* 200px image + margins */
+  margin: 6px 12px 16px 0;
+  text-align: center;
+}
+
+.profile img {
+  width: 200px;           /* requirement: size them to 200px wide */
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto 6px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+
+.profile figcaption {
+  font-family: "Montserrat", Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+/* Optional: small-screen stacking */
+@media (max-width: 560px) {
+  .page-wrap { margin: 12px 16px; }
+  .profile { float: none; width: 100%; margin-right: 0; }
+  .profile img { width: 100%; max-width: 340px; }
+}
